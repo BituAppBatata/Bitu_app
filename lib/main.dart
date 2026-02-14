@@ -113,13 +113,32 @@ class _BituHomeState extends State<BituHome> {
 
   final List<String> _titulos = ["PLAYSTATION", "XBOX", "NINTENDO", "ROCKSTAR", "BUSCA"];
 
+  // Dados dos jogos por categoria
+  final Map<String, List<Map<String, String>>> _jogos = {
+    "ROCKSTAR": [
+      {"nome": "GTA VI (Oficial Stream)", "dev": "Rockstar Games • 10TB"},
+      {"nome": "Red Dead Redemption 2", "dev": "Rockstar Games • 10TB"},
+      {"nome": "Bully: Scholarship Ed.", "dev": "Rockstar Games • 10TB"},
+    ],
+    "PLAYSTATION": [
+      {"nome": "God of War Ragnarök", "dev": "Sony Santa Monica • 10TB"},
+      {"nome": "The Last of Us Part II", "dev": "Naughty Dog • 10TB"},
+      {"nome": "Spider-Man 2", "dev": "Insomniac Games • 10TB"},
+    ],
+    "XBOX": [
+      {"nome": "Halo Infinite", "dev": "343 Industries • 10TB"},
+      {"nome": "Forza Horizon 5", "dev": "Playground Games • 10TB"},
+      {"nome": "Gears 5", "dev": "The Coalition • 10TB"},
+    ],
+    "NINTENDO": [
+      {"nome": "Zelda: Tears of the Kingdom", "dev": "Nintendo EPD • 10TB"},
+      {"nome": "Super Mario Odyssey", "dev": "Nintendo • 10TB"},
+      {"nome": "Mario Kart 8 Deluxe", "dev": "Nintendo • 10TB"},
+    ],
+  };
+
   Widget _buildCatalogo(String categoria) {
-    List<String> jogos = [];
-    if (categoria == "ROCKSTAR") {
-      jogos = ["GTA V", "Red Dead Redemption 2", "GTA San Andreas", "Bully", "The Warriors"];
-    } else {
-      jogos = ["Jogo 1 $categoria", "Jogo 2 $categoria", "Jogo 3 $categoria"];
-    }
+    List<Map<String, String>> jogos = _jogos[categoria] ?? [];
 
     return ListView.builder(
       itemCount: jogos.length,
@@ -129,8 +148,8 @@ class _BituHomeState extends State<BituHome> {
           margin: const EdgeInsets.all(8),
           child: ListTile(
             leading: const Icon(Icons.cloud_download, color: Colors.yellow),
-            title: Text(jogos[index], style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
-            subtitle: const Text("GRÁTIS - 10TB Nuvem", style: TextStyle(color: Colors.greenAccent)),
+            title: Text(jogos[index]["nome"]!, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+            subtitle: Text(jogos[index]["dev"]!, style: const TextStyle(color: Colors.cyan)),
             trailing: const Icon(Icons.play_circle_fill, color: Colors.white),
           ),
         );
