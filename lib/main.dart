@@ -37,28 +37,16 @@ class BituSplash extends StatefulWidget {
   State<BituSplash> createState() => _BituSplashState();
 }
 
-class _BituSplashState extends State<BituSplash> with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  bool _explodiu = false;
-
+class _BituSplashState extends State<BituSplash> {
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(seconds: 3));
-    _controller.forward();
-
-    Timer(const Duration(seconds: 3), () {
+    // Splash de 4 segundos usando a imagem personalizada
+    Timer(const Duration(seconds: 4), () {
       if (mounted) {
-        setState(() => _explodiu = true);
-        Timer(const Duration(seconds: 2), widget.aoFinalizar);
+        widget.aoFinalizar();
       }
     });
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
   }
 
   @override
@@ -66,35 +54,10 @@ class _BituSplashState extends State<BituSplash> with SingleTickerProviderStateM
     return Scaffold(
       backgroundColor: Colors.black,
       body: Center(
-        child: _explodiu 
-          ? TweenAnimationBuilder(
-              duration: const Duration(milliseconds: 600),
-              tween: Tween<double>(begin: 0, end: 1),
-              builder: (context, double valor, child) {
-                return Opacity(
-                  opacity: valor,
-                  child: const Text("bitu.com", 
-                    style: TextStyle(color: Colors.yellow, fontSize: 50, fontWeight: FontWeight.bold, 
-                    shadows: [Shadow(blurRadius: 30, color: Colors.orange)])),
-                );
-              },
-            )
-          : AnimatedBuilder(
-              animation: _controller,
-              builder: (context, child) {
-                double angulo = _controller.value * 6 * pi;
-                double raio = (1 - _controller.value) * 150;
-                return Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Transform.translate(offset: Offset(cos(angulo)*raio, sin(angulo)*raio), child: const Icon(Icons.sports_esports, color: Colors.blue, size: 50)), // PS replacement
-                    Transform.translate(offset: Offset(cos(angulo+pi/2)*raio, sin(angulo+pi/2)*raio), child: const Icon(Icons.videogame_asset, color: Colors.green, size: 50)), // XBOX replacement
-                    Transform.translate(offset: Offset(cos(angulo+pi)*raio, sin(angulo+pi)*raio), child: const Icon(Icons.switch_left, color: Colors.red, size: 50)), // NS
-                    Transform.translate(offset: Offset(cos(angulo+1.5*pi)*raio, sin(angulo+1.5*pi)*raio), child: const Icon(Icons.star, color: Colors.orange, size: 50)), // R
-                  ],
-                );
-              },
-            ),
+        child: Image.asset(
+          'assets/splash.png',
+          fit: BoxFit.contain,
+        ),
       ),
     );
   }
