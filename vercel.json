@@ -1,0 +1,16 @@
+{
+  "buildCommand": "export PATH=\"$PATH:$HOME/development/flutter/bin\" && flutter build web",
+  "outputDirectory": "build/web",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=3600"
+        }
+      ]
+    }
+  ]
+}
